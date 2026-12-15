@@ -1,0 +1,38 @@
+{
+    "nodes": [
+        {"id": "A", "x": 10, "y": 80, "name": "Sector 1 (NW)"},
+        {"id": "B", "x": 50, "y": 90, "name": "MG Road Gate"},
+        {"id": "C", "x": 90, "y": 80, "name": "Railway Station"},
+        {"id": "D", "x": 15, "y": 50, "name": "Market Yard"},
+        {"id": "E", "x": 50, "y": 50, "name": "City Center Circle"},
+        {"id": "F", "x": 85, "y": 50, "name": "Main Bazaar"},
+        {"id": "G", "x": 10, "y": 20, "name": "Old City"},
+        {"id": "H", "x": 50, "y": 10, "name": "NH-48 Entry"},
+        {"id": "I", "x": 90, "y": 20, "name": "Industrial Area"},
+        {"id": "J", "x": 30, "y": 70, "name": "SRMIST"},
+        {"id": "K", "x": 70, "y": 70, "name": "Civil Hospital"},
+        {"id": "L", "x": 50, "y": 30, "name": "Public Garden"}
+    ],
+    "edges": [
+        {"u": "A", "v": "B", "weight": 5, "one_way": false},
+        {"u": "B", "v": "C", "weight": 5, "one_way": false},
+        {"u": "A", "v": "D", "weight": 7, "one_way": false},
+        {"u": "B", "v": "E", "weight": 10, "one_way": false},
+        {"u": "C", "v": "F", "weight": 7, "one_way": false},
+        {"u": "D", "v": "G", "weight": 5, "one_way": false},
+        {"u": "G", "v": "H", "weight": 5, "one_way": false},
+        {"u": "H", "v": "I", "weight": 5, "one_way": false},
+        {"u": "F", "v": "I", "weight": 5, "one_way": false},
+        {"u": "D", "v": "E", "weight": 8, "one_way": false},
+        {"u": "E", "v": "F", "weight": 8, "one_way": false},
+        {"u": "E", "v": "L", "weight": 4, "one_way": false},
+        {"u": "L", "v": "H", "weight": 4, "one_way": false},
+        {"u": "A", "v": "J", "weight": 3, "one_way": false},
+        {"u": "J", "v": "E", "weight": 5, "one_way": false},
+        {"u": "C", "v": "K", "weight": 3, "one_way": false},
+        {"u": "K", "v": "E", "weight": 5, "one_way": false},
+        {"u": "J", "v": "K", "weight": 8, "one_way": false},
+        {"u": "G", "v": "L", "weight": 6, "one_way": false},
+        {"u": "L", "v": "I", "weight": 6, "one_way": false}
+    ]
+}

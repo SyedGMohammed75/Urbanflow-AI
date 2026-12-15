@@ -1,0 +1,28 @@
+{
+    "Normal": {
+        "congestion_multiplier": 1.0,
+        "blocked_edges": [],
+        "description": "Standard city traffic conditions. All roads are open."
+    },
+    "Peak Hour": {
+        "congestion_multiplier": 2.5,
+        "blocked_edges": [],
+        "description": "High traffic volume across the city. All route costs are increased."
+    },
+    "Accident": {
+        "congestion_multiplier": 1.2,
+        "blocked_edges": [["E", "L"], ["B", "E"]],
+        "description": "Major accident at City Center. Roads connecting to Central Park are blocked."
+    },
+    "Rainy": {
+        "congestion_multiplier": 1.8,
+        "blocked_edges": [["G", "H"], ["H", "I"]],
+        "description": "Heavy rain. South-Gate area is flooded and roads are blocked."
+    },
+    "Emergency": {
+        "congestion_multiplier": 1.0,
+        "blocked_edges": [],
+        "restricted_zones": ["E", "K"],
+        "description": "Emergency vehicle priority. Routes through City Center and Hospital are restricted for civilian use."
+    }
+}
