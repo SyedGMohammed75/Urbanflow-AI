@@ -54,6 +54,11 @@ flowchart LR
 ```text
 UrbanFlow AI/
 ├── app.py                        # Streamlit application entry point
+├── api/
+│   ├── index.py                  # Vercel FastAPI serverless entry point (app)
+│   └── web_ui.py                 # Interactive HTML5/SVG web dashboard for Vercel
+├── pyproject.toml                # Vercel Python entrypoint & package metadata
+├── vercel.json                   # Vercel FastAPI framework config
 ├── requirements.txt              # Python dependencies
 ├── .streamlit/
 │   └── config.toml               # Dark theme UI configuration
@@ -80,7 +85,7 @@ UrbanFlow AI/
 │   ├── city_map.json             # 12-junction city topology & coordinates
 │   └── scenarios.json            # Congestion multipliers, blocks, & restricted zones
 └── tests/
-    └── test_urbanflow.py         # Unit tests for optimality, CSP, & coordination
+    └── test_urbanflow.py         # Unit tests for optimality, CSP, & FastAPI routes
 ```
 
 ---
@@ -98,12 +103,21 @@ UrbanFlow AI/
    pip install -r requirements.txt
    ```
 
-3. **Run the dashboard**:
-   ```bash
-   streamlit run app.py
-   ```
+3. **Run locally (choose either UI)**:
+   - **Streamlit Dashboard**:
+     ```bash
+     streamlit run app.py
+     ```
+   - **FastAPI Web Dashboard** (same UI served on Vercel):
+     ```bash
+     uvicorn api.index:app --reload
+     ```
 
-4. **Run the test suite**:
+4. **Deploy to Vercel**:
+   - Connect the GitHub repository to Vercel (or run `vercel --prod`).
+   - `pyproject.toml` (`[tool.vercel] entrypoint = "api.index:app"`) and `vercel.json` route all traffic to the FastAPI serverless app while keeping `app.py` intact for Streamlit / Streamlit Community Cloud.
+
+5. **Run the test suite**:
    ```bash
    python -m unittest discover -s tests -v
    ```

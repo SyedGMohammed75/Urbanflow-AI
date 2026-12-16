@@ -1,0 +1,19 @@
+[project]
+name = "urbanflow-ai"
+version = "1.0.0"
+description = "Multi-Agent Constraint-Aware Smart Traffic Navigation System"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110.0",
+    "networkx>=3.0",
+]
+
+[project.optional-dependencies]
+streamlit = [
+    "streamlit>=1.35.0",
+    "plotly>=5.20.0",
+    "pandas>=2.0.0",
+]
+
+[tool.vercel]
+entrypoint = "api.index:app"

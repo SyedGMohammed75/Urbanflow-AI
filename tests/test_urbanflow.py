@@ -3,9 +3,12 @@ import os
 import tempfile
 import unittest
 
+from fastapi.testclient import TestClient
+
 from agents.emergency_agent import EmergencyAgent
 from agents.traffic_control_agent import TrafficControlAgent
 from agents.traveler_agent import TravelerAgent
+from api.index import app as fastapi_app
 from core.astar import astar_search
 from core.bfs import bfs_search
 from core.csp_filter import CSPTrafficFilter
@@ -130,6 +133,44 @@ class UrbanFlowTestCase(unittest.TestCase):
             self.assertFalse(astar_search("Y", "X", gm).found)
         finally:
             os.remove(tmp_path)
+
+    def test_vercel_fastapi_endpoints(self):
+        client = TestClient(fastapi_app)
+
+        health = client.get("/api/health")
+        self.assertEqual(health.status_code, 200)
+        self.assertEqual(health.json()["status"], "ok")
+
+        home = client.get("/")
+        self.assertEqual(home.status_code, 200)
+        self.assertIn("UrbanFlow AI", home.text)
+
+        init_res = client.get("/api/init")
+        self.assertEqual(init_res.status_code, 200)
+        init_data = init_res.json()
+        self.assertEqual(len(init_data["nodes"]), 12)
+        self.assertIn("A*", init_data["algorithms"])
+
+        route_res = client.post(
+            "/api/route",
+            json={
+                "source": "A",
+                "destination": "I",
+                "algorithm": "A*",
+                "scenario": "Emergency",
+                "emergency_mode": True,
+                "em_source": "H",
+                "em_dest": "K",
+                "manual_blocks": ["A-B"],
+            },
+        )
+        self.assertEqual(route_res.status_code, 200)
+        payload = route_res.json()
+        self.assertTrue(payload["traveler"]["found"])
+        self.assertTrue(payload["emergency"]["found"])
+        self.assertEqual(len(payload["comparison"]), 5)
+        self.assertTrue(payload["coordination"]["active"])
+        self.assertGreater(payload["csp_report"]["pruned_count"], 0)
 
 
 if __name__ == "__main__":
